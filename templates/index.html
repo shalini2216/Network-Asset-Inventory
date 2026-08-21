@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSec Asset Scanner — Live Dashboard</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-base: #060913;
+            --bg-surface: #0e1526;
+            --bg-card: #141e34;
+            --border-card: #1f2d4d;
+            --border-glow: rgba(6, 182, 212, 0.4);
+            --text-title: #f8fafc;
+            --text-body: #94a3b8;
+            --text-muted: #64748b;
+            --cyan-neon: #06b6d4;
+            --emerald-neon: #10b981;
+            --rose-neon: #f43f5e;
+            --amber-neon: #f59e0b;
+            --purple-neon: #a855f7;
+            --code-bg: #030712;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-body);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid var(--cyan-neon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--cyan-neon);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .brand h1 {
+            color: var(--text-title);
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h1 span { color: var(--cyan-neon); }
+
+        .brand p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-scan {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-scan:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .btn-scan.scanning {
+            background: #475569;
+            cursor: not-allowed;
+            animation: pulse 1.5s infinite;
+        }
+
+        .export-group {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-card);
+        }
+
+        .btn-export {
+            background: transparent;
+            border: none;
+            color: var(--text-body);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
+        .btn-export:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--cyan-neon);
+        }
+
+        /* Metric Grid */
+        .grid-kpi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card-kpi {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .card-kpi:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+        }
+
+        .card-kpi .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-kpi .value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-title);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .card-kpi .subtext {
+            font-size: 12px;
+            color: var(--cyan-neon);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-card);
+            border-radius: 999px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan-neon), var(--emerald-neon));
+            transition: width 0.5s ease;
+        }
+
+        /* Section Panels */
+        .panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-title);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title i {
+            color: var(--cyan-neon);
+        }
+
+        .search-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 8px 14px;
+            color: var(--text-title);
+            font-size: 13px;
+            outline: none;
+            width: 250px;
+            transition: border-color 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--cyan-neon);
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 13px;
+        }
+
+        th {
+            background: rgba(0,0,0,0.2);
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.015);
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-up {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald-neon);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-down {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--rose-neon);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .badge-listen {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--purple-neon);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .badge-est {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--cyan-neon);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .code-tag {
+            font-family: 'Fira Code', monospace;
+            background: var(--code-bg);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--cyan-neon);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Two Column Layout */
+        .layout-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .layout-2col { grid-template-columns: 1fr; }
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 13px;
+        }
+
+        .spec-list li .label { color: var(--text-muted); font-weight: 500; }
+        .spec-list li .val { color: var(--text-title); font-weight: 600; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-card);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h1><span>NetAsset</span> Sentinel</h1>
+                    <p>Cyber Security & Ethical Hacking Internship — Live Asset Command Center</p>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn-scan" id="scanBtn" onclick="runLiveScan()">
+                    <i class="fa-solid fa-bolt" id="scanIcon"></i>
+                    <span id="scanText">Trigger Live Scan</span>
+                </button>
+
+                <div class="export-group">
+                    <a href="/api/download/html" class="btn-export"><i class="fa-solid fa-file-code"></i> HTML</a>
+                    <a href="/api/download/json" class="btn-export"><i class="fa-solid fa-brackets-curly"></i> JSON</a>
+                    <a href="/api/download/csv" class="btn-export"><i class="fa-solid fa-file-csv"></i> CSV</a>
+                    <a href="/api/download/md" class="btn-export"><i class="fa-brands fa-markdown"></i> MD</a>
+                    <a href="/api/download/txt" class="btn-export"><i class="fa-solid fa-file-lines"></i> TXT</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Metric Cards -->
+        <div class="grid-kpi">
+            <div class="card-kpi">
+                <div class="label">
+                    <span>Host Node</span>
+                    <i class="fa-solid fa-desktop" style="color: var(--cyan-neon);"></i>
+                </div>
+                <div class="value" id="kpiHost">Scanning...</div>
+                <div class="subtext" id="kpiDist">Loading platform...</div>
+            </div>
+
+            <div class="card-kpi">
+                <div class="label">
+                    <span>Primary Local IPv4</span>
+                    <i class="fa-solid fa-network-wired" style="color: var(--emerald-neon);"></i>
+                </div>
+                <div class="value" id="kpiIP">...</div>
+                <div class="subtext" id="kpiMAC">MAC: Loading...</div>
+            </div>
+
+            <div class="card-kpi">
+                <div class="label">
+                    <span>CPU Core Load</span>
+                    <i class="fa-solid fa-microchip" style="color: var(--amber-neon);"></i>
+                </div>
+                <div class="value" id="kpiCPU">0.0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="kpiCPUBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="card-kpi">
+                <div class="label">
+                    <span>Memory Utilization</span>
+                    <i class="fa-solid fa-memory" style="color: var(--purple-neon);"></i>
+                </div>
+                <div class="value" id="kpiRAM">0.0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="kpiRAMBar" style="width: 0%; background: linear-gradient(90deg, var(--purple-neon), var(--rose-neon));"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 Column Section: System Specs & Disk Partitions -->
+        <div class="layout-2col">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-server"></i> System & Hardware Architecture
+                    </div>
+                </div>
+                <ul class="spec-list" id="sysSpecsList">
+                    <li><span class="label">Kernel / Build</span><span class="val" id="specKernel">...</span></li>
+                    <li><span class="label">Architecture</span><span class="val" id="specArch">...</span></li>
+                    <li><span class="label">Processor</span><span class="val" id="specProc">...</span></li>
+                    <li><span class="label">System Uptime</span><span class="val" id="specUptime">...</span></li>
+                    <li><span class="label">Public Gateway IP</span><span class="val code-tag" id="specPublicIP">...</span></li>
+                </ul>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fa-solid fa-hard-drive"></i> Storage Partitions & Volumes
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mountpoint</th>
+                                <th>Filesystem</th>
+                                <th>Total</th>
+                                <th>Used</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diskTableBody">
+                            <tr><td colspan="5">Scanning partitions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Interfaces Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fa-solid fa-ethernet"></i> Active Network Interfaces & Adapters
+                </div>
+                <input type="text" class="search-box" placeholder="Filter interfaces..." onkeyup="filterTable('ifaceTableBody', this.value)">
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Interface Name</th>
+                            <th>Status</th>
+                            <th>IPv4 Address</th>
+                            <th>Netmask</th>
+                            <th>Physical MAC</th>
+                            <th>MTU</th>
+                            <th>Traffic (Packets)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ifaceTableBody">
+                        <tr><td colspan="7">Loading network interfaces...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Active Listening Sockets Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fa-solid fa-satellite-dish"></i> Active Network Sockets & Listening Ports
+                </div>
+                <input type="text" class="search-box" placeholder="Filter ports / process..." onkeyup="filterTable('portsTableBody', this.value)">
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Protocol</th>
+                            <th>Local Address</th>
+                            <th>Remote Address</th>
+                            <th>Status</th>
+                            <th>PID</th>
+                            <th>Associated Process</th>
+                        </tr>
+                    </thead>
+                    <tbody id="portsTableBody">
+                        <tr><td colspan="6">Auditing open sockets...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p>Secure Network Asset Inventory & System Information Scanner v1.0.0 &bull; Cyber Security & Ethical Hacking Internship</p>
+        </footer>
+    </div>
+
+    <!-- Frontend Script -->
+    <script>
+        async function runLiveScan() {
+            const btn = document.getElementById("scanBtn");
+            const icon = document.getElementById("scanIcon");
+            const txt = document.getElementById("scanText");
+
+            btn.classList.add("scanning");
+            icon.className = "fa-solid fa-spinner fa-spin";
+            txt.innerText = "Auditing Host...";
+
+            try {
+                const res = await fetch("/api/scan");
+                const data = await res.json();
+                renderDashboard(data);
+            } catch (err) {
+                console.error("Scan error:", err);
+                alert("Audit scan failed. Check console logs.");
+            } finally {
+                btn.classList.remove("scanning");
+                icon.className = "fa-solid fa-bolt";
+                txt.innerText = "Trigger Live Scan";
+            }
+        }
+
+        function renderDashboard(data) {
+            const sys = data.system;
+            const net = data.network;
+            const os = sys.os_info;
+            const cpu = sys.cpu_info;
+            const mem = sys.memory_info;
+
+            // KPIs
+            document.getElementById("kpiHost").innerText = net.hostname || "N/A";
+            document.getElementById("kpiDist").innerText = os.distribution || os.system || "N/A";
+            document.getElementById("kpiIP").innerText = net.local_ipv4 || "127.0.0.1";
+            document.getElementById("kpiMAC").innerText = "MAC: " + (net.primary_mac || "N/A");
+            
+            const cpuPct = cpu.total_utilization_percent || 0;
+            document.getElementById("kpiCPU").innerText = cpuPct + "%";
+            document.getElementById("kpiCPUBar").style.width = cpuPct + "%";
+
+            const ramPct = mem.ram_percent || 0;
+            document.getElementById("kpiRAM").innerText = ramPct + "% (" + (mem.ram_used || "") + ")";
+            document.getElementById("kpiRAMBar").style.width = ramPct + "%";
+
+            // Specs
+            document.getElementById("specKernel").innerText = os.version || "N/A";
+            document.getElementById("specArch").innerText = os.architecture || "N/A";
+            document.getElementById("specProc").innerText = os.processor || "N/A";
+            document.getElementById("specUptime").innerText = os.uptime || "N/A";
+            document.getElementById("specPublicIP").innerText = net.public_ip || "Isolated";
+
+            // Disk Table
+            const diskBody = document.getElementById("diskTableBody");
+            diskBody.innerHTML = "";
+            (sys.disk_info || []).forEach(d => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${d.mountpoint}</strong></td>
+                    <td>${d.fstype}</td>
+                    <td>${d.total}</td>
+                    <td>${d.used}</td>
+                    <td><strong style="color: ${d.percent > 80 ? 'var(--rose-neon)' : 'var(--emerald-neon)'}">${d.percent}%</strong></td>
+                `;
+                diskBody.appendChild(tr);
+            });
+
+            // Interfaces Table
+            const ifaceBody = document.getElementById("ifaceTableBody");
+            ifaceBody.innerHTML = "";
+            (net.interfaces || []).forEach(i => {
+                const tr = document.createElement("tr");
+                const badge = i.is_up ? '<span class="badge-status badge-up">● UP</span>' : '<span class="badge-status badge-down">● DOWN</span>';
+                tr.innerHTML = `
+                    <td><strong>${i.interface_name}</strong></td>
+                    <td>${badge}</td>
+                    <td><span class="code-tag">${i.ipv4_address}</span></td>
+                    <td>${i.netmask}</td>
+                    <td><span class="code-tag">${i.mac_address}</span></td>
+                    <td>${i.mtu}</td>
+                    <td>${(i.packets_sent || 0).toLocaleString()} / ${(i.packets_recv || 0).toLocaleString()}</td>
+                `;
+                ifaceBody.appendChild(tr);
+            });
+
+            // Ports Table
+            const portsBody = document.getElementById("portsTableBody");
+            portsBody.innerHTML = "";
+            (net.active_connections || []).forEach(c => {
+                const tr = document.createElement("tr");
+                let badgeCls = "badge-status";
+                if (c.status === "LISTEN") badgeCls += " badge-listen";
+                else if (c.status === "ESTABLISHED") badgeCls += " badge-est";
+                else badgeCls += " badge-down";
+
+                tr.innerHTML = `
+                    <td><strong>${c.type}</strong></td>
+                    <td><span class="code-tag">${c.local_address}</span></td>
+                    <td>${c.remote_address}</td>
+                    <td><span class="${badgeCls}">${c.status}</span></td>
+                    <td>${c.pid}</td>
+                    <td><strong>${c.process_name}</strong></td>
+                `;
+                portsBody.appendChild(tr);
+            });
+        }
+
+        function filterTable(tbodyId, query) {
+            const q = query.toLowerCase();
+            const rows = document.getElementById(tbodyId).getElementsByTagName("tr");
+            for (let i = 0; i < rows.length; i++) {
+                const text = rows[i].textContent.toLowerCase();
+                rows[i].style.display = text.includes(q) ? "" : "none";
+            }
+        }
+
+        // Run initial scan on load
+        window.addEventListener("DOMContentLoaded", runLiveScan);
+    </script>
+</body>
+</html>
