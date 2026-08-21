@@ -1,7 +1,7 @@
 # 🛡️ Secure Network Asset Inventory & System Information Report
 
 > **Cyber Security & Ethical Hacking Internship — Task 1 Deliverable**  
-> **Scan Timestamp:** `2026-08-21 06:51:31` | **Auditor:** `Security Analyst` | **Version:** `v1.0.0`
+> **Scan Timestamp:** `2026-08-21 06:54:36` | **Auditor:** `Security Analyst` | **Version:** `v1.0.0`
 
 ---
 
@@ -18,15 +18,15 @@
 | **Public IP Address** | `157.50.140.236` |
 | **Default Gateway** | `fe80` |
 | **DNS Servers** | `System Default` |
-| **System Uptime** | `1 day, 7:51:10` |
+| **System Uptime** | `1 day, 7:54:15` |
 
 ---
 
 ## 2. Hardware & Resource Specifications
 
-- **CPU:** 2 Physical Cores / 4 Logical Threads (34.0% Load)
-- **Memory:** 6.62 GB used / 7.91 GB total (83.7% utilization)
-- **Swap Memory:** 779.10 MB used / 3.00 GB total (25.4% utilization)
+- **CPU:** 2 Physical Cores / 4 Logical Threads (20.4% Load)
+- **Memory:** 6.64 GB used / 7.91 GB total (84.0% utilization)
+- **Swap Memory:** 774.66 MB used / 3.00 GB total (25.2% utilization)
 
 ### Storage Mounts & Volumes
 
@@ -45,7 +45,7 @@
 | **`Ethernet 2`** | 🟢 UP | `192.168.56.1` | `255.255.255.0` | `0A-00-27-00-00-2D` | 1500 | 0 pkts / 0 pkts |
 | **`Local Area Connection* 1`** | 🔴 DOWN | `169.254.173.117` | `255.255.0.0` | `30-E3-7A-43-68-BE` | 1500 | 0 pkts / 0 pkts |
 | **`Local Area Connection* 2`** | 🔴 DOWN | `169.254.55.251` | `255.255.0.0` | `32-E3-7A-43-68-BD` | 1500 | 0 pkts / 0 pkts |
-| **`Wi-Fi`** | 🟢 UP | `10.42.66.245` | `255.255.255.0` | `30-E3-7A-43-68-BD` | 1500 | 7,945 pkts / 14,182 pkts |
+| **`Wi-Fi`** | 🟢 UP | `10.42.66.245` | `255.255.255.0` | `30-E3-7A-43-68-BD` | 1500 | 10,254 pkts / 19,871 pkts |
 | **`Bluetooth Network Connection`** | 🔴 DOWN | `169.254.17.223` | `255.255.0.0` | `30-E3-7A-43-68-C1` | 1500 | 0 pkts / 0 pkts |
 | **`Loopback Pseudo-Interface 1`** | 🟢 UP | `127.0.0.1` | `255.0.0.0` | `N/A` | 1500 | 0 pkts / 0 pkts |
 
