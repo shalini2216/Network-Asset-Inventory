@@ -1,0 +1,56 @@
+================================================================================
+        SECURE NETWORK ASSET INVENTORY & SYSTEM INFORMATION REPORT
+        Cyber Security & Ethical Hacking Internship - Task 1
+================================================================================
+Generated On  : 2026-08-21 06:51:31
+Scanner Ver   : 1.0.0
+Auditor       : Security Analyst
+--------------------------------------------------------------------------------
+
+[1] HOST & OPERATING SYSTEM INFORMATION
+----------------------------------------
+Hostname         : DESKTOP-1JAK3UT
+FQDN             : DESKTOP-1JAK3UT
+OS Distribution  : Windows 10
+OS Version       : 10.0.19045
+Architecture     : 64bit WindowsPE (AMD64)
+Processor        : Intel64 Family 6 Model 142 Stepping 9, GenuineIntel
+System Uptime    : 1 day, 7:51:10 (Boot: 2026-08-19 23:00:21)
+Python Runtime   : 3.14.7 (C:\Users\vamsh\AppData\Local\Python\pythoncore-3.14-64\python.exe)
+
+[2] HARDWARE & RESOURCE METRICS
+----------------------------------------
+CPU Physical / Logical Cores : 2 / 4
+CPU Utilization Total        : 34.0%
+RAM Total / Available / Used : 7.91 GB / 1.29 GB / 6.62 GB (83.7% used)
+Swap Total / Used            : 3.00 GB / 779.10 MB (25.4% used)
+
+[3] STORAGE PARTITIONS
+--------------------------------------------------------------------------------
+Mountpoint                Device               FSType     Total      Used       Usage%  
+--------------------------------------------------------------------------------
+C:\                       C:\                  NTFS       111.15 GB  58.34 GB   52.5%
+D:\                       D:\                  NTFS       111.79 GB  96.59 MB   0.1%
+
+[4] NETWORK ASSET SUMMARY
+----------------------------------------
+Primary IPv4 Address  : 10.42.66.245
+Primary MAC Address   : 30-E3-7A-43-68-BD
+Public IP Address     : 157.50.140.236
+Default Gateway       : fe80
+DNS Server(s)         : System Default
+
+[5] ACTIVE NETWORK INTERFACES
+--------------------------------------------------------------------------------
+Interface          Status   IPv4 Address       Netmask          MAC Address       
+--------------------------------------------------------------------------------
+Ethernet           DOWN     169.254.186.227    255.255.0.0      EC-8E-B5-35-36-59 
+Ethernet 2         UP       192.168.56.1       255.255.255.0    0A-00-27-00-00-2D 
+Local Area Connec  DOWN     169.254.173.117    255.255.0.0      30-E3-7A-43-68-BE 
+Local Area Connec  DOWN     169.254.55.251     255.255.0.0      32-E3-7A-43-68-BD 
+Wi-Fi              UP       10.42.66.245       255.255.255.0    30-E3-7A-43-68-BD 
+Bluetooth Network  DOWN     169.254.17.223     255.255.0.0      30-E3-7A-43-68-C1 
+Loopback Pseudo-I  UP       127.0.0.1          255.0.0.0        N/A               
+================================================================================
+End of Security Asset Inventory Report.
+================================================================================

@@ -1,0 +1,91 @@
+{
+    "metadata": {
+        "scanner": "Secure Network Asset Inventory Scanner",
+        "version": "1.0.0",
+        "scan_timestamp": "2026-08-21 06:50:57",
+        "auditor": "Security Analyst"
+    },
+    "system": {
+        "timestamp": "2026-08-21 06:50:57",
+        "os_info": {
+            "system": "Windows",
+            "release": "10",
+            "version": "10.0.19045",
+            "architecture": "64bit WindowsPE",
+            "machine": "AMD64",
+            "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+            "python_version": "3.14.7",
+            "python_executable": "C:\\Users\\vamsh\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "boot_time": "N/A (psutil required)",
+            "uptime": "N/A",
+            "node": "DESKTOP-1JAK3UT",
+            "distribution": "Windows 10"
+        },
+        "cpu_info": {
+            "physical_cores": 4,
+            "logical_cores": 4,
+            "current_frequency_mhz": "N/A",
+            "min_frequency_mhz": "N/A",
+            "max_frequency_mhz": "N/A",
+            "total_utilization_percent": 0.0,
+            "per_cpu_percent": []
+        },
+        "memory_info": {
+            "ram_total": "N/A",
+            "ram_total_raw": 0,
+            "ram_available": "N/A",
+            "ram_used": "N/A",
+            "ram_free": "N/A",
+            "ram_percent": 0.0,
+            "swap_total": "N/A",
+            "swap_used": "N/A",
+            "swap_free": "N/A",
+            "swap_percent": 0.0
+        },
+        "disk_info": [
+            {
+                "device": "Root / System Drive",
+                "mountpoint": "C:\\",
+                "fstype": "Native",
+                "opts": "rw",
+                "total": "N/A",
+                "used": "N/A",
+                "free": "N/A",
+                "percent": 0.0
+            }
+        ]
+    },
+    "network": {
+        "hostname": "DESKTOP-1JAK3UT",
+        "fqdn": "DESKTOP-1JAK3UT",
+        "local_ipv4": "10.42.66.245",
+        "primary_mac": "30:E3:7A:43:68:C1",
+        "public_ip": "157.50.140.236",
+        "default_gateway": "fe80",
+        "dns_servers": [
+            "System Default"
+        ],
+        "interfaces": [
+            {
+                "interface_name": "Primary Adapter",
+                "is_up": true,
+                "speed_mbps": 1000,
+                "mtu": 1500,
+                "mac_address": "30:E3:7A:43:68:C1",
+                "ipv4_address": "10.42.66.245",
+                "netmask": "255.255.255.0",
+                "broadcast": "N/A",
+                "ipv6_addresses": [
+                    "::1"
+                ],
+                "bytes_sent": 0,
+                "bytes_recv": 0,
+                "packets_sent": 0,
+                "packets_recv": 0,
+                "errors_in": 0,
+                "errors_out": 0
+            }
+        ],
+        "active_connections": []
+    }
+}

@@ -1,0 +1,2 @@
+ScanTimestamp,Hostname,OS_Distribution,InterfaceName,Status,Speed_Mbps,MTU,MAC_Address,IPv4_Address,Netmask,Broadcast,Bytes_Sent,Bytes_Recv,Packets_Sent,Packets_Recv
+2026-08-21 06:50:57,DESKTOP-1JAK3UT,Windows 10,Primary Adapter,UP,1000,1500,30:E3:7A:43:68:C1,10.42.66.245,255.255.255.0,N/A,0,0,0,0
